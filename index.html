@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>热度早报 · 演示数据</title>
+<style>
+:root{--paper:#fff;--bg:#f4f5f7;--ink:#16283b;--minor:#586a7d;--light:#edf1f5;--line:#e7ebf0;--hot:#cb451e;--cold:#24669e;--muted:#667687;--bar:#9eb6c9;--fill:#f8f9fb;--accent:#fc6940}
+*{box-sizing:border-box}html{font:16px/1.45 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;background:var(--bg);color:var(--ink)}body,h1,h2,p,ol{margin:0}
+main{max-width:530px;margin:auto;padding:0 14px calc(24px + env(safe-area-inset-bottom))}
+header,.flex,summary,.bar,.flag,.loose p,.choices,.key,.low{display:flex;align-items:center}
+header,.flex,.bar,.loose p,.low{justify-content:space-between}
+header{height:62px}.brand{gap:8px;font-size:20px;font-weight:800;letter-spacing:.03em}
+.flag{gap:5px;background:#ffedd8;color:#8d430d;border:1px solid #ffdcaf;font-weight:600;font-size:12px;border-radius:7px;padding:4px 8px}
+.flag:before{content:"";background:#e47a23;border-radius:50%;width:6px;height:6px}
+.hero{background:#ffead7;color:#1b2a3e;height:158px;position:relative;isolation:isolate;overflow:hidden;border-radius:19px;padding:17px 18px}
+.hero svg{position:absolute;right:0;bottom:0;width:100%;height:100%;z-index:-1}
+time{font-size:12px;font-weight:550;color:#704d3e;display:flex;gap:6px;align-items:center}
+h1{font-size:clamp(23px,6.9vw,29px);line-height:1.24;letter-spacing:.01em;margin:10px 0 4px;font-weight:800}
+.hero p{font-size:14px;line-height:1.45}
+.meta{position:absolute;bottom:13px;left:18px;font-size:12px;font-weight:550;color:white}
+.bar{margin:17px 0 10px;gap:8px}
+h2{font-size:18px;letter-spacing:.02em}
+.choices{gap:2px;border-radius:11px;padding:3px;background:#e5eaf0}
+.choices label{font-weight:550;text-align:center;font-size:14px;color:var(--minor);min-width:70px;line-height:38px;cursor:pointer;border-radius:8px}
+input{position:absolute;opacity:0;width:1px;height:1px}
+#d:checked~.bar label[for=d],#w:checked~.bar label[for=w]{color:var(--ink);background:var(--paper);box-shadow:0 1px 4px #112e4721;font-weight:700}
+#d:focus-visible~.bar label[for=d],#w:focus-visible~.bar label[for=w],summary:focus-visible{outline:2px solid var(--cold);outline-offset:1px}
+#d:checked~* .week,#w:checked~* .day{display:none}
+.board,.loose{background:var(--paper);border-radius:17px;padding:0 14px;box-shadow:0 1px 3px #233f5a07;border:1px solid var(--line)}
+.key,summary{display:grid;grid-template-columns:25px 1fr 26% 23% 14px;align-items:center}
+.key{font-size:12px;color:var(--minor);height:36px;border-bottom:1px solid var(--line)}
+.key span:first-child{grid-column:1/3}
+.key span:nth-child(2){text-align:center}
+.key span:last-child{text-align:right}
+summary{min-height:68px;list-style:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+summary::-webkit-details-marker{display:none}
+.topic+.topic{border-top:1px solid var(--line)}
+.rank{font-size:14px;font-weight:750;font-style:italic;color:var(--minor)}
+.topic:nth-of-type(-n+3) .rank{color:var(--hot)}
+.title{font-size:16px;font-weight:650}
+.value{font-size:18px;text-align:right;font-weight:700;line-height:1.3}
+summary small{display:block;font-weight:550;margin-top:2px;font-size:12px}
+.value small{font-size:13px}
+.spark{display:block;width:100%;max-height:42px;color:var(--muted)}
+.up{color:var(--hot)}.down{color:var(--cold)}.flat,.na{color:var(--minor)}
+#d:checked~.board .spark:has(+.value .day.up),#w:checked~.board .spark:has(+.value .week.up){color:#ed6739}
+#d:checked~.board .spark:has(+.value .day.down),#w:checked~.board .spark:has(+.value .week.down){color:#4386bb}
+.chev{width:7px;height:7px;border:solid var(--muted);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);justify-self:end;margin-right:1px;margin-top:-3px}
+details[open]>summary>.chev{transform:rotate(225deg);margin-top:3px}
+.panel{border-radius:11px;background:var(--fill);margin:0 0 12px;padding:11px 5px 9px;text-align:center;font-size:13px}
+.panel b{font-weight:600}
+ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(7,1fr);align-items:end;margin-top:12px}
+li{display:flex;flex-direction:column;justify-content:end;align-items:center;font-size:12px}
+li i{background:var(--bar);width:53%;margin:4px 0;border-radius:3px 3px 0 0}
+li:last-child i{background:var(--accent)}
+li span{border-top:1px solid var(--line);color:var(--minor);width:100%;padding-top:4px}
+.low{gap:4px;border-top:1px solid var(--line);font-size:12px;min-height:38px;color:var(--minor)}
+.loose{margin-top:12px;padding-top:12px}
+.loose b{font-size:14px}.loose p{margin:9px 0;font-size:14px}
+.loose span,.loose em{color:var(--minor);font-size:13px;font-style:normal}.loose p span{font-size:12px}
+.loose details{border-top:1px solid var(--line);margin-top:12px}
+.loose summary{display:flex;justify-content:space-between;font-size:14px;font-weight:600;min-height:46px}
+.loose details p{font-size:13px;line-height:1.7;color:var(--minor);margin:0 0 12px}
+footer{text-align:center;font-size:12px;color:var(--minor);padding:15px 0 0}
+@media(max-width:359px){
+main{padding-inline:10px}.board,.loose{padding-inline:10px}.key,summary{grid-template-columns:21px 1fr 24% 24% 13px}.title{font-size:14px}.hero{padding-inline:13px;height:148px}.hero p{font-size:12px}.meta{left:13px}time{font-size:11px}.value{font-size:17px}.choices label{min-width:60px}.bar{margin-top:12px}.panel{font-size:12px}h1{margin-top:9px}
+}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1823;--paper:#192634;--ink:#f6f8ff;--minor:#b1c0d1;--line:#304155;--muted:#a2b7c6;--hot:#ff956f;--cold:#81beff;--fill:#101b29;--bar:#688ba9}.choices{background:#27384b}.flag{background:#412e21;color:#ffc388;border-color:#5e402a}}
+</style></head>
+<body><main>
+<header>
+<div class="flex brand"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#19334e"/><circle cx="21" cy="10" r="5" fill="#ff8a51"/><path d="M4 19l6-7 6 7 4-4 8 6M4 24l6-6 6 6 4-4 8 5" stroke="#fff3dc" stroke-width="2.4" stroke-linejoin="round" fill="none"/></svg>热度早报</div>
+<div class="flag">演示数据</div></header>
+<input type="radio" name="compare" id="d" checked><input type="radio" name="compare" id="w">
+<section class="hero">
+<svg viewBox="0 0 350 158" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x2="1" y2=".45"><stop stop-color="#fff1dd"/><stop offset=".6" stop-color="#ffe4c4"/><stop offset="1" stop-color="#ffc59d"/></linearGradient>
+<linearGradient id="sun" x2="0" y2="1"><stop stop-color="#fc6e43"/><stop offset="1" stop-color="#ffb569"/></linearGradient>
+<linearGradient id="hill" x2="1" y2=".2"><stop stop-color="#233f57"/><stop offset="1" stop-color="#23334b"/></linearGradient>
+</defs>
+<path fill="url(#sky)" d="M0 0H350V158H0Z"/>
+<g fill="none" stroke="#fff9dd" opacity=".57"><circle cx="285" cy="78" r="76"/><circle cx="285" cy="78" r="65"/><circle cx="285" cy="78" r="54"/></g>
+<circle cx="285" cy="78" r="43" fill="url(#sun)"/>
+<path fill="#fff4db" opacity=".85" d="M221 66q11-1 17-5 8-5 18 1l13 4zm69-39 10-3q6-4 15 1l11 2zm-3 55q20-3 34-2l29-2v4z"/>
+<path fill="none" stroke="#864738" stroke-width="1.2" stroke-linecap="round" d="M222 34q4-1 7 3 1-5 5-6m-21 12q3-1 5 1 1-3 4-4m18-18q3 0 5 2 0-3 3-4"/>
+<path fill="#f8af77" d="M0 118L114 104L148 111L196 95L221 102L266 78L279 83L329 60L350 69V158H0Z"/>
+<path fill="#eb855d" d="M0 121L117 109L171 114L204 105L233 96L269 108L315 87L350 73V158H0Z"/>
+<path fill="#bb5f4a" d="M87 139L156 112L191 119L233 100L262 94L293 103L350 78V158Z"/>
+<path fill="#693f45" d="M87 158L155 133L232 106L263 118L321 87L350 93V158Z"/>
+<path fill="#fff0c5" d="M162 136L232 118L263 117L248 120L278 121L223 129L290 131L199 151Z"/>
+<path fill="url(#hill)" d="M0 98Q29 111 57 110T119 120Q150 123 184 117L221 112L243 117L200 129L248 134L303 158H0Z"/>
+<path fill="#142e44" d="M184 158Q208 146 242 140L280 133L254 128L289 120L310 110L350 100V158Z"/>
+<path fill="#ffbf81" d="M204 158L275 139L292 135L278 140L233 158Z"/>
+</svg>
+<time datetime="2026-06-18T08:30:00+08:00">2026.06.18　周四 · 08:30 北京</time>
+<h1>存储芯片登顶</h1><p class="day">昨日第 4，讨论量增长 60%</p><p class="week">上周第 2，讨论量增长 23.1%</p>
+<div class="meta">6 个话题可比　·　2 个未计入</div>
+</section>
+<div class="bar"><h2>话题热榜</h2><div class="choices"><label for="d">较昨日</label><label for="w">较上周</label></div></div>
+<section class="board" aria-label="按本期讨论量排序">
+<div class="key"><span>排名 / 话题</span><span>7 日趋势</span><span>讨论量</span></div>
+<details class="topic"><summary><span class="rank">1</span>
+    <span class="title">存储芯片<small class="day up">↑ 3 位</small><small class="week up">↑ 1 位</small></span><svg viewBox="0 0 80 36" class="spark" aria-hidden="true"><polygon fill="currentColor" opacity=".09" points="3,35 3,20.77 15,18.95 27,21.9 39,13.74 51,16.46 63,14.88 75,4.0 75,35"/><polyline fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" points="3,20.77 15,18.95 27,21.9 39,13.74 51,16.46 63,14.88 75,4.0"/><circle fill="currentColor" cx="75" cy="4.0" r="3"/></svg>
+    <span class="value">128<small class="day up">+60%</small><small class="week up">+23.1%</small></span><i class="chev"></i></summary>
+    <div class="panel"><b><span class="day">06/17 第 4 → 1 名 · 多 48 条讨论</span><span class="week">06/11 第 2 → 1 名 · 多 24 条讨论</span></b><ol aria-label="六月各日讨论量（条）"><li><b>54</b><i style="height:18px"></i><span>12日</span></li><li><b>62</b><i style="height:21px"></i><span>13日</span></li><li><b>49</b><i style="height:16px"></i><span>14日</span></li><li><b>85</b><i style="height:29px"></i><span>15日</span></li><li><b>73</b><i style="height:25px"></i><span>16日</span></li><li><b>80</b><i style="height:27px"></i><span>17日</span></li><li><b>128</b><i style="height:43px"></i><span>18日</span></li></ol></div></details><details class="topic"><summary><span class="rank">2</span>
+    <span class="title">AI 算力<small class="day down">↓ 1 位</small><small class="week down">↓ 1 位</small></span><svg viewBox="0 0 80 36" class="spark" aria-hidden="true"><polygon fill="currentColor" opacity=".09" points="3,35 3,13.74 15,8.97 27,12.49 39,7.73 51,8.56 63,4.0 75,9.8 75,35"/><polyline fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" points="3,13.74 15,8.97 27,12.49 39,7.73 51,8.56 63,4.0 75,9.8"/><circle fill="currentColor" cx="75" cy="9.8" r="3"/></svg>
+    <span class="value">112<small class="day down">−20%</small><small class="week down">−9.7%</small></span><i class="chev"></i></summary>
+    <div class="panel"><b><span class="day">06/17 第 1 → 2 名 · 少 28 条讨论</span><span class="week">06/11 第 1 → 2 名 · 少 12 条讨论</span></b><ol aria-label="六月各日讨论量（条）"><li><b>93</b><i style="height:29px"></i><span>12日</span></li><li><b>116</b><i style="height:36px"></i><span>13日</span></li><li><b>99</b><i style="height:30px"></i><span>14日</span></li><li><b>122</b><i style="height:37px"></i><span>15日</span></li><li><b>118</b><i style="height:36px"></i><span>16日</span></li><li><b>140</b><i style="height:43px"></i><span>17日</span></li><li><b>112</b><i style="height:34px"></i><span>18日</span></li></ol></div></details><details class="topic"><summary><span class="rank">3</span>
+    <span class="title">机器人<small class="day flat">名次不变</small><small class="week up">↑ 1 位</small></span><svg viewBox="0 0 80 36" class="spark" aria-hidden="true"><polygon fill="currentColor" opacity=".09" points="3,35 3,17.59 15,12.46 27,15.18 39,10.95 51,11.55 63,5.81 75,4.0 75,35"/><polyline fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" points="3,17.59 15,12.46 27,15.18 39,10.95 51,11.55 63,5.81 75,4.0"/><circle fill="currentColor" cx="75" cy="4.0" r="3"/></svg>
+    <span class="value">96<small class="day up">+6.7%</small><small class="week up">+60%</small></span><i class="chev"></i></summary>
+    <div class="panel"><b><span class="day">06/17 第 3 → 3 名 · 多 6 条讨论</span><span class="week">06/11 第 4 → 3 名 · 多 36 条讨论</span></b><ol aria-label="六月各日讨论量（条）"><li><b>51</b><i style="height:23px"></i><span>12日</span></li><li><b>68</b><i style="height:30px"></i><span>13日</span></li><li><b>59</b><i style="height:26px"></i><span>14日</span></li><li><b>73</b><i style="height:33px"></i><span>15日</span></li><li><b>71</b><i style="height:32px"></i><span>16日</span></li><li><b>90</b><i style="height:40px"></i><span>17日</span></li><li><b>96</b><i style="height:43px"></i><span>18日</span></li></ol></div></details><details class="topic"><summary><span class="rank">4</span>
+    <span class="title">黄金<small class="day down">↓ 2 位</small><small class="week up">↑ 1 位</small></span><svg viewBox="0 0 80 36" class="spark" aria-hidden="true"><polygon fill="currentColor" opacity=".09" points="3,35 3,10.53 15,7.4 27,5.57 39,9.23 51,4.0 63,5.83 75,12.62 75,35"/><polyline fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" points="3,10.53 15,7.4 27,5.57 39,9.23 51,4.0 63,5.83 75,12.62"/><circle fill="currentColor" cx="75" cy="12.62" r="3"/></svg>
+    <span class="value">78<small class="day down">−25%</small><small class="week up">+50%</small></span><i class="chev"></i></summary>
+    <div class="panel"><b><span class="day">06/17 第 2 → 4 名 · 少 26 条讨论</span><span class="week">06/11 第 5 → 4 名 · 多 26 条讨论</span></b><ol aria-label="六月各日讨论量（条）"><li><b>86</b><i style="height:33px"></i><span>12日</span></li><li><b>98</b><i style="height:38px"></i><span>13日</span></li><li><b>105</b><i style="height:41px"></i><span>14日</span></li><li><b>91</b><i style="height:35px"></i><span>15日</span></li><li><b>111</b><i style="height:43px"></i><span>16日</span></li><li><b>104</b><i style="height:40px"></i><span>17日</span></li><li><b>78</b><i style="height:30px"></i><span>18日</span></li></ol></div></details><details class="topic"><summary><span class="rank">5</span>
+    <span class="title">新能源<small class="day flat">名次不变</small><small class="week down">↓ 2 位</small></span><svg viewBox="0 0 80 36" class="spark" aria-hidden="true"><polygon fill="currentColor" opacity=".09" points="3,35 3,7.9 15,5.3 15,35"/><polyline fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" points="3,7.9 15,5.3"/><circle fill="currentColor" cx="3" cy="7.9" r="1.9"/><circle fill="currentColor" cx="15" cy="5.3" r="1.9"/><polygon fill="currentColor" opacity=".09" points="39,35 39,4.0 51,6.6 63,5.3 75,5.3 75,35"/><polyline fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" points="39,4.0 51,6.6 63,5.3 75,5.3"/><circle fill="currentColor" cx="39" cy="4.0" r="1.9"/><circle fill="currentColor" cx="75" cy="5.3" r="3"/></svg>
+    <span class="value">64<small class="day flat">持平</small><small class="week down">−20%</small></span><i class="chev"></i></summary>
+    <div class="panel"><b><span class="day">06/17 第 5 → 5 名 · 讨论量持平</span><span class="week">06/11 第 3 → 5 名 · 少 16 条讨论</span></b><ol aria-label="六月各日讨论量（条）"><li><b>58</b><i style="height:37px"></i><span>12日</span></li><li><b>64</b><i style="height:41px"></i><span>13日</span></li><li><b>缺采</b><i style="height:0px"></i><span>14日</span></li><li><b>67</b><i style="height:43px"></i><span>15日</span></li><li><b>61</b><i style="height:39px"></i><span>16日</span></li><li><b>64</b><i style="height:41px"></i><span>17日</span></li><li><b>64</b><i style="height:41px"></i><span>18日</span></li></ol></div></details><details class="topic"><summary><span class="rank">6</span>
+    <span class="title">低空经济<small class="day flat">名次不变</small><small class="week flat">名次不变</small></span><svg viewBox="0 0 80 36" class="spark" aria-hidden="true"><polygon fill="currentColor" opacity=".09" points="3,35 3,6.56 15,10.4 27,4.0 39,12.53 51,8.69 63,11.68 75,15.09 75,35"/><polyline fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" points="3,6.56 15,10.4 27,4.0 39,12.53 51,8.69 63,11.68 75,15.09"/><circle fill="currentColor" cx="75" cy="15.09" r="3"/></svg>
+    <span class="value">42<small class="day down">−16%</small><small class="week up">+5%</small></span><i class="chev"></i></summary>
+    <div class="panel"><b><span class="day">06/17 第 6 → 6 名 · 少 8 条讨论</span><span class="week">06/11 第 6 → 6 名 · 多 2 条讨论</span></b><ol aria-label="六月各日讨论量（条）"><li><b>62</b><i style="height:39px"></i><span>12日</span></li><li><b>53</b><i style="height:34px"></i><span>13日</span></li><li><b>68</b><i style="height:43px"></i><span>14日</span></li><li><b>48</b><i style="height:30px"></i><span>15日</span></li><li><b>57</b><i style="height:36px"></i><span>16日</span></li><li><b>50</b><i style="height:32px"></i><span>17日</span></li><li><b>42</b><i style="height:27px"></i><span>18日</span></li></ol></div></details>
+<div class="low"><span class="day">对比 06/17 同时段</span><span class="week">对比 06/11 同时段</span><span>点开查看每日条数</span></div>
+</section>
+<section class="loose"><b>未计入比较 <em> · 2</em></b><p>商业航天<span>本期缺采</span></p><p>智能驾驶<span>仅有旧样本</span></p>
+<details><summary>统计口径<i class="chev"></i></summary>
+<p>所有话题数据均为虚构，仅演示页面功能。讨论量的单位为条，名次旁的箭头表示排名变化。各期均统计截至北京时间 08:30 的过去 24 小时。</p>
+<p>榜单只比较本期、昨日和上周同日都有有效样本的 6 个话题。切换对照日只改变排名差和讨论量变化，顶部摘要同步切换。</p>
+<p>折线显示 6 月 12 日至 18 日的讨论量，各行独立缩放，缺采处断开。升降只表示讨论量变化。</p></details></section>
+<footer>全部数据为虚构示例 · 非实时更新</footer>
+</main></body></html>
