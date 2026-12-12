@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
-<title>热度早报 · 演示数据</title>
+<title>关注热度 · 日报与周报</title>
 <style>
 :root{--paper:#fff;--bg:#f4f5f7;--ink:#16283b;--minor:#586a7d;--light:#edf1f5;--line:#e7ebf0;--hot:#cb451e;--cold:#24669e;--muted:#667687;--bar:#9eb6c9;--fill:#f8f9fb;--accent:#fc6940}
 *{box-sizing:border-box}html{font:16px/1.45 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;background:var(--bg);color:var(--ink)}body,h1,h2,p,ol{margin:0}
@@ -69,11 +69,89 @@ footer{text-align:center;font-size:12px;color:var(--minor);padding:15px 0 0}
 main{padding-inline:10px}.board,.loose{padding-inline:10px}.key,summary{grid-template-columns:21px 1fr 24% 24% 13px}.title{font-size:14px}.hero{padding-inline:13px;height:148px}.hero p{font-size:12px}.meta{left:13px}time{font-size:11px}.value{font-size:17px}.choices label{min-width:60px}.bar{margin-top:12px}.panel{font-size:12px}h1{margin-top:9px}
 }
 @media(prefers-color-scheme:dark){:root{--bg:#0f1823;--paper:#192634;--ink:#f6f8ff;--minor:#b1c0d1;--line:#304155;--muted:#a2b7c6;--hot:#ff956f;--cold:#81beff;--fill:#101b29;--bar:#688ba9}.choices{background:#27384b}.flag{background:#412e21;color:#ffc388;border-color:#5e402a}}
+.flag{background:#e2f1ef;border-color:#bddfd9;color:#13655f}.flag:before{background:#25857d}
+.key,summary{grid-template-columns:23px 1fr 24% 24% 15px}
+summary{min-height:63px}.title{font-size:15px}.value{font-size:17px}
+.hero h1{font-size:clamp(22px,6.2vw,28px)}
+.hero p{font-size:14px}.hero .meta{font-size:12px}.hero time{font-size:12px}
+li{font-size:11px}.panel{padding:11px 3px}.panel b{font-size:12px}
+.bar{margin-top:12px}
+.btc,.news{margin-top:12px;padding:14px}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px}
+.section-head h2{font-size:16px}
+.section-head small,.hint,.sub,.credits,.missing,.unavailable{font-size:12px;color:var(--minor)}
+.fng-line{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.score{font-size:32px;line-height:1.2;letter-spacing:-.04em}
+.fng-line strong{font-size:13px;color:var(--hot);margin-right:auto}
+.fng-line .ref{font-weight:550;font-size:13px}
+.meter{background:linear-gradient(90deg,#db633e,#eca961,#d3bc90,#6cb0b3,#168a85);height:6px;border-radius:8px;margin:12px 5px 7px;position:relative}
+.meter i{position:absolute;width:14px;height:14px;background:var(--ink);border:2px solid var(--paper);box-shadow:0 0 0 1px var(--ink);border-radius:50%;top:-4px;transform:translateX(-50%)}
+.credits,.meterlabel{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.credits{margin-top:10px}.meterlabel{font-size:11px;color:var(--minor)}
+a{color:var(--cold);text-underline-offset:3px}
+.news .hint{margin:5px 0 9px}
+.newstop{border-top:1px solid var(--line);padding:10px 0 6px;display:grid;grid-template-columns:1fr auto;gap:4px;align-items:center}
+.newstop b{font-size:15px}.newstop strong{font-size:15px}.newstop .sub{grid-column:1/3}
+.numbers{padding-top:5px}.numbers summary{display:flex;justify-content:space-between;font-size:13px;min-height:40px;color:var(--minor)}
+.numbers .flex{padding:5px 0;font-size:13px}.numbers p{font-size:12px;color:var(--minor);margin:6px 0}
+.news .credits{border-top:1px solid var(--line);padding-top:11px;margin-top:5px}
+.loose{padding-top:0}.loose details{border:none;margin:0}.loose details p{display:block;padding:0 0 11px;margin:0}
+@media(max-width:359px){.key,summary{grid-template-columns:18px 1fr 22% 24% 12px}.title{font-size:14px}.hero h1{font-size:21px}.hero p,.hero time{font-size:12px}.bar h2{font-size:17px}li,.panel b{font-size:10px}.btc,.news{padding:11px}.value{font-size:16px}.ref{font-size:12px}.fng-line{gap:5px}}
+@media(prefers-color-scheme:dark){.flag{background:#193b3d;color:#9de6dc;border-color:#245550}.flag:before{background:#96decd}}
+.unavailable{padding:12px 0;border-top:1px solid var(--line)}
+table{font-size:12px;border-collapse:collapse;width:100%;text-align:right}
+td,th{padding:3px 5px;border-bottom:1px solid var(--line)}
+td:first-child,th:first-child{text-align:left}
+.hero h1{font-size:clamp(20px,6vw,27px)}
+.hero .meta{background:#193047d9;border-radius:6px;padding:3px 6px;bottom:8px;left:12px}
+@media(max-width:359px){.hero .meta{left:7px;bottom:7px;font-size:11px}.hero h1{font-size:20px}}
+nav{background:var(--light);border-radius:12px;padding:4px;display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:13px}
+nav a{display:block;color:var(--minor);font-weight:600;text-align:center;line-height:38px;text-decoration:none;border-radius:9px;font-size:14px}
+@media(prefers-color-scheme:dark){nav{background:#243547}}
+.period{display:none}
+#rolling:target~main .rolling,#weekly:target~main .weekly{display:block}
+#rolling:target~main .daily,#weekly:target~main .daily{display:none}
+#rolling:target~main a[href="#rolling"],#weekly:target~main a[href="#weekly"],#rolling:not(:target)~#weekly:not(:target)~main a[href="#daily"]{background:var(--paper);color:var(--ink);box-shadow:0 1px 4px #112e471f}
+.intro{background:radial-gradient(ellipse 74% 90% at 96% 137%,#152f48 65%,transparent 66%),radial-gradient(ellipse 58% 120% at 98% 150%,#b65844 67%,transparent 68%),radial-gradient(circle at 84% 79%,#fe774b 0 28px,transparent 29px 39px,#fff5cd 40px,transparent 41px 52px,#fff5cd 53px,transparent 54px),linear-gradient(120deg,#fff3df,#ffc497);border-radius:16px;color:#1b2a3e;padding:15px 18px}
+.intro h2{font-size:27px;line-height:1.38;margin-top:6px}.intro .flex{font-size:13px}.intro p{font-size:13px}
+.weeklyboard{margin-top:12px;padding:15px}.digest,.cross{font-size:14px;line-height:1.6;margin:8px 0 11px}.cross{margin:10px 0 0;border-top:1px solid var(--line);padding-top:10px}
+.wr{display:grid;align-items:center;gap:6px;grid-template-columns:44% 1fr 21%;font-size:14px;padding:8px 0;border-top:1px solid var(--line)}
+.wr small{display:block;font-size:12px;color:var(--minor)}.wr>b{text-align:right}.rail{position:relative;display:block;height:8px;background:var(--fill);border-radius:4px}
+.rail:before{content:"";position:absolute;width:1px;height:16px;top:-4px;left:50%;background:var(--minor)}
+.rail i{position:absolute;left:50%;height:8px;background:currentColor;border-radius:3px}.rail.down i{right:50%;left:auto}
+.mean{font-size:22px}.weeklyboard .credits{border-top:1px solid var(--line);padding-top:12px;margin-top:2px}
+@media(max-width:359px){.wr small{font-size:11px}.wr{font-size:13px}.weeklyboard{padding:11px}.mean{font-size:20px}}
 </style></head>
-<body><main>
+<body><i id="daily"></i><i id="rolling"></i><i id="weekly"></i><main>
 <header>
-<div class="flex brand"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#19334e"/><circle cx="21" cy="10" r="5" fill="#ff8a51"/><path d="M4 19l6-7 6 7 4-4 8 6M4 24l6-6 6 6 4-4 8 5" stroke="#fff3dc" stroke-width="2.4" stroke-linejoin="round" fill="none"/></svg>热度早报</div>
-<div class="flag">演示数据</div></header>
+<div class="flex brand"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#19334e"/><circle cx="21" cy="10" r="5" fill="#ff8a51"/><path d="M4 19l6-7 6 7 4-4 8 6M4 24l6-6 6 6 4-4 8 5" stroke="#fff3dc" stroke-width="2.4" stroke-linejoin="round" fill="none"/></svg>关注热度</div>
+<div class="flag">每日更新</div></header>
+<nav><a href="#daily">日报</a><a href="#rolling">近 7 天</a><a href="#weekly">周一周报</a></nav>
+<section class="period rolling">
+    <div class="intro"><div class="flex"><b>近 7 天 · 每日滚动</b><small>UTC</small></div>
+    <h2>12/05–12/11</h2><p>对比 11/28–12/04</p></div>
+    <div class="board weeklyboard"><div class="section-head"><h2>阅读量周环比</h2><small>前 7 天 → 本期</small></div>
+    <p class="digest">比特币增加34.9%、英伟达减少34.1%。</p>
+    <div class="wr"><div><b>比特币</b><small>26,687 → 35,991</small></div><span class="rail up"><i style="width:49.00%"></i></span><b class="up">+34.9%</b></div><div class="wr"><div><b>以太坊</b><small>4,947 → 5,559</small></div><span class="rail up"><i style="width:17.39%"></i></span><b class="up">+12.4%</b></div><div class="wr"><div><b>纳斯达克100</b><small>7,611 → 7,990</small></div><span class="rail up"><i style="width:7.00%"></i></span><b class="up">+5.0%</b></div><div class="wr"><div><b>美光</b><small>7,216 → 6,684</small></div><span class="rail down"><i style="width:10.36%"></i></span><b class="down">-7.4%</b></div><div class="wr"><div><b>SK 海力士</b><small>5,026 → 4,034</small></div><span class="rail down"><i style="width:27.74%"></i></span><b class="down">-19.7%</b></div><div class="wr"><div><b>英伟达</b><small>133,063 → 87,679</small></div><span class="rail down"><i style="width:47.94%"></i></span><b class="down">-34.1%</b></div><div class="credits"><span>英文维基百科 · 次</span><span>按变化率排序</span></div></div>
+    <div class="board btc"><div class="section-head"><h2>BTC 情绪周均值</h2><small>满分 100</small></div>
+    <div class="flex"><strong class="mean">11.86 → 6.43</strong><b>-5.43 点</b></div>
+    <div class="credits"><a href="https://alternative.me/crypto/fear-and-greed-index/">来源 · Alternative.me</a></div><p class="cross">比特币词条阅读量增加 34.9%，但恐惧与贪婪指数周均值下降。</p></div>
+    <div class="board news"><div class="section-head"><h2>新闻标题命中占比</h2><small>每周 28 批</small></div>
+    <p class="hint">各周汇总命中数除以该周样本数。<br>样本总量 28,389 → 27,515 条。</p>
+    <div class="newstop"><b>英伟达</b><strong>1.18% → 0.90%</strong><div class="sub">标题命中 336 → 248 条</div></div><div class="newstop"><b>比特币</b><strong>0.14% → 0.13%</strong><div class="sub">标题命中 39 → 36 条</div></div><div class="credits"><a href="https://www.gdeltproject.org/">来源 · The GDELT Project</a><span>非全量统计</span></div></div></section>
+<section class="period weekly">
+    <div class="intro"><div class="flex"><b>周一周报 · 12/07 期</b><small>UTC</small></div>
+    <h2>11/30–12/06</h2><p>对比 11/23–11/29</p></div>
+    <div class="board weeklyboard"><div class="section-head"><h2>阅读量周环比</h2><small>前 7 天 → 本期</small></div>
+    <p class="digest">比特币增加75.1%、英伟达减少47.0%。</p>
+    <div class="wr"><div><b>比特币</b><small>19,767 → 34,609</small></div><span class="rail up"><i style="width:49.00%"></i></span><b class="up">+75.1%</b></div><div class="wr"><div><b>以太坊</b><small>4,336 → 5,438</small></div><span class="rail up"><i style="width:16.59%"></i></span><b class="up">+25.4%</b></div><div class="wr"><div><b>纳斯达克100</b><small>7,227 → 7,876</small></div><span class="rail up"><i style="width:5.86%"></i></span><b class="up">+9.0%</b></div><div class="wr"><div><b>美光</b><small>8,772 → 7,109</small></div><span class="rail down"><i style="width:12.37%"></i></span><b class="down">-19.0%</b></div><div class="wr"><div><b>SK 海力士</b><small>6,028 → 4,879</small></div><span class="rail down"><i style="width:12.44%"></i></span><b class="down">-19.1%</b></div><div class="wr"><div><b>英伟达</b><small>270,984 → 143,538</small></div><span class="rail down"><i style="width:30.69%"></i></span><b class="down">-47.0%</b></div><div class="credits"><span>英文维基百科 · 次</span><span>按变化率排序</span></div></div>
+    <div class="board btc"><div class="section-head"><h2>BTC 情绪周均值</h2><small>满分 100</small></div>
+    <div class="flex"><strong class="mean">11.29 → 11.29</strong><b>持平</b></div>
+    <div class="credits"><a href="https://alternative.me/crypto/fear-and-greed-index/">来源 · Alternative.me</a></div><p class="cross">比特币词条阅读量增加 75.1%，恐惧与贪婪指数周均值持平。</p></div>
+    <div class="board news"><div class="section-head"><h2>新闻标题命中占比</h2><small>每周 28 批</small></div>
+    <p class="hint">各周汇总命中数除以该周样本数。<br>样本总量 26,117 → 28,285 条。</p>
+    <div class="newstop"><b>英伟达</b><strong>1.10% → 1.31%</strong><div class="sub">标题命中 287 → 371 条</div></div><div class="newstop"><b>比特币</b><strong>0.04% → 0.16%</strong><div class="sub">标题命中 10 → 44 条</div></div><div class="credits"><a href="https://www.gdeltproject.org/">来源 · The GDELT Project</a><span>非全量统计</span></div></div></section>
+<div class="daily">
 <input type="radio" name="compare" id="d" checked><input type="radio" name="compare" id="w">
 <section class="hero">
 <svg viewBox="0 0 350 158" preserveAspectRatio="none" aria-hidden="true">
@@ -96,38 +174,36 @@ main{padding-inline:10px}.board,.loose{padding-inline:10px}.key,summary{grid-tem
 <path fill="#142e44" d="M184 158Q208 146 242 140L280 133L254 128L289 120L310 110L350 100V158Z"/>
 <path fill="#ffbf81" d="M204 158L275 139L292 135L278 140L233 158Z"/>
 </svg>
-<time datetime="2026-06-18T08:30:00+08:00">2026.06.18　周四 · 08:30 北京</time>
-<h1>存储芯片登顶</h1><p class="day">昨日第 4，讨论量增长 60%</p><p class="week">上周第 2，讨论量增长 23.1%</p>
-<div class="meta">6 个话题可比　·　2 个未计入</div>
+<time>2026.12.11 UTC · 英文维基</time>
+<div class="day"><h1>英伟达阅读降温</h1><p>较昨日减少 25.9%，变化最大</p><div class="meta">标题抽样占比 2.02% → 0.45%</div></div><div class="week"><h1>英伟达阅读降温</h1><p>较上周减少 77.5%，变化最大</p><div class="meta">标题抽样占比 1.30% → 0.45%</div></div>
 </section>
-<div class="bar"><h2>话题热榜</h2><div class="choices"><label for="d">较昨日</label><label for="w">较上周</label></div></div>
-<section class="board" aria-label="按本期讨论量排序">
-<div class="key"><span>排名 / 话题</span><span>7 日趋势</span><span>讨论量</span></div>
-<details class="topic"><summary><span class="rank">1</span>
-    <span class="title">存储芯片<small class="day up">↑ 3 位</small><small class="week up">↑ 1 位</small></span><svg viewBox="0 0 80 36" class="spark" aria-hidden="true"><polygon fill="currentColor" opacity=".09" points="3,35 3,20.77 15,18.95 27,21.9 39,13.74 51,16.46 63,14.88 75,4.0 75,35"/><polyline fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" points="3,20.77 15,18.95 27,21.9 39,13.74 51,16.46 63,14.88 75,4.0"/><circle fill="currentColor" cx="75" cy="4.0" r="3"/></svg>
-    <span class="value">128<small class="day up">+60%</small><small class="week up">+23.1%</small></span><i class="chev"></i></summary>
-    <div class="panel"><b><span class="day">06/17 第 4 → 1 名 · 多 48 条讨论</span><span class="week">06/11 第 2 → 1 名 · 多 24 条讨论</span></b><ol aria-label="六月各日讨论量（条）"><li><b>54</b><i style="height:18px"></i><span>12日</span></li><li><b>62</b><i style="height:21px"></i><span>13日</span></li><li><b>49</b><i style="height:16px"></i><span>14日</span></li><li><b>85</b><i style="height:29px"></i><span>15日</span></li><li><b>73</b><i style="height:25px"></i><span>16日</span></li><li><b>80</b><i style="height:27px"></i><span>17日</span></li><li><b>128</b><i style="height:43px"></i><span>18日</span></li></ol></div></details><details class="topic"><summary><span class="rank">2</span>
-    <span class="title">AI 算力<small class="day down">↓ 1 位</small><small class="week down">↓ 1 位</small></span><svg viewBox="0 0 80 36" class="spark" aria-hidden="true"><polygon fill="currentColor" opacity=".09" points="3,35 3,13.74 15,8.97 27,12.49 39,7.73 51,8.56 63,4.0 75,9.8 75,35"/><polyline fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" points="3,13.74 15,8.97 27,12.49 39,7.73 51,8.56 63,4.0 75,9.8"/><circle fill="currentColor" cx="75" cy="9.8" r="3"/></svg>
-    <span class="value">112<small class="day down">−20%</small><small class="week down">−9.7%</small></span><i class="chev"></i></summary>
-    <div class="panel"><b><span class="day">06/17 第 1 → 2 名 · 少 28 条讨论</span><span class="week">06/11 第 1 → 2 名 · 少 12 条讨论</span></b><ol aria-label="六月各日讨论量（条）"><li><b>93</b><i style="height:29px"></i><span>12日</span></li><li><b>116</b><i style="height:36px"></i><span>13日</span></li><li><b>99</b><i style="height:30px"></i><span>14日</span></li><li><b>122</b><i style="height:37px"></i><span>15日</span></li><li><b>118</b><i style="height:36px"></i><span>16日</span></li><li><b>140</b><i style="height:43px"></i><span>17日</span></li><li><b>112</b><i style="height:34px"></i><span>18日</span></li></ol></div></details><details class="topic"><summary><span class="rank">3</span>
-    <span class="title">机器人<small class="day flat">名次不变</small><small class="week up">↑ 1 位</small></span><svg viewBox="0 0 80 36" class="spark" aria-hidden="true"><polygon fill="currentColor" opacity=".09" points="3,35 3,17.59 15,12.46 27,15.18 39,10.95 51,11.55 63,5.81 75,4.0 75,35"/><polyline fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" points="3,17.59 15,12.46 27,15.18 39,10.95 51,11.55 63,5.81 75,4.0"/><circle fill="currentColor" cx="75" cy="4.0" r="3"/></svg>
-    <span class="value">96<small class="day up">+6.7%</small><small class="week up">+60%</small></span><i class="chev"></i></summary>
-    <div class="panel"><b><span class="day">06/17 第 3 → 3 名 · 多 6 条讨论</span><span class="week">06/11 第 4 → 3 名 · 多 36 条讨论</span></b><ol aria-label="六月各日讨论量（条）"><li><b>51</b><i style="height:23px"></i><span>12日</span></li><li><b>68</b><i style="height:30px"></i><span>13日</span></li><li><b>59</b><i style="height:26px"></i><span>14日</span></li><li><b>73</b><i style="height:33px"></i><span>15日</span></li><li><b>71</b><i style="height:32px"></i><span>16日</span></li><li><b>90</b><i style="height:40px"></i><span>17日</span></li><li><b>96</b><i style="height:43px"></i><span>18日</span></li></ol></div></details><details class="topic"><summary><span class="rank">4</span>
-    <span class="title">黄金<small class="day down">↓ 2 位</small><small class="week up">↑ 1 位</small></span><svg viewBox="0 0 80 36" class="spark" aria-hidden="true"><polygon fill="currentColor" opacity=".09" points="3,35 3,10.53 15,7.4 27,5.57 39,9.23 51,4.0 63,5.83 75,12.62 75,35"/><polyline fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" points="3,10.53 15,7.4 27,5.57 39,9.23 51,4.0 63,5.83 75,12.62"/><circle fill="currentColor" cx="75" cy="12.62" r="3"/></svg>
-    <span class="value">78<small class="day down">−25%</small><small class="week up">+50%</small></span><i class="chev"></i></summary>
-    <div class="panel"><b><span class="day">06/17 第 2 → 4 名 · 少 26 条讨论</span><span class="week">06/11 第 5 → 4 名 · 多 26 条讨论</span></b><ol aria-label="六月各日讨论量（条）"><li><b>86</b><i style="height:33px"></i><span>12日</span></li><li><b>98</b><i style="height:38px"></i><span>13日</span></li><li><b>105</b><i style="height:41px"></i><span>14日</span></li><li><b>91</b><i style="height:35px"></i><span>15日</span></li><li><b>111</b><i style="height:43px"></i><span>16日</span></li><li><b>104</b><i style="height:40px"></i><span>17日</span></li><li><b>78</b><i style="height:30px"></i><span>18日</span></li></ol></div></details><details class="topic"><summary><span class="rank">5</span>
-    <span class="title">新能源<small class="day flat">名次不变</small><small class="week down">↓ 2 位</small></span><svg viewBox="0 0 80 36" class="spark" aria-hidden="true"><polygon fill="currentColor" opacity=".09" points="3,35 3,7.9 15,5.3 15,35"/><polyline fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" points="3,7.9 15,5.3"/><circle fill="currentColor" cx="3" cy="7.9" r="1.9"/><circle fill="currentColor" cx="15" cy="5.3" r="1.9"/><polygon fill="currentColor" opacity=".09" points="39,35 39,4.0 51,6.6 63,5.3 75,5.3 75,35"/><polyline fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" points="39,4.0 51,6.6 63,5.3 75,5.3"/><circle fill="currentColor" cx="39" cy="4.0" r="1.9"/><circle fill="currentColor" cx="75" cy="5.3" r="3"/></svg>
-    <span class="value">64<small class="day flat">持平</small><small class="week down">−20%</small></span><i class="chev"></i></summary>
-    <div class="panel"><b><span class="day">06/17 第 5 → 5 名 · 讨论量持平</span><span class="week">06/11 第 3 → 5 名 · 少 16 条讨论</span></b><ol aria-label="六月各日讨论量（条）"><li><b>58</b><i style="height:37px"></i><span>12日</span></li><li><b>64</b><i style="height:41px"></i><span>13日</span></li><li><b>缺采</b><i style="height:0px"></i><span>14日</span></li><li><b>67</b><i style="height:43px"></i><span>15日</span></li><li><b>61</b><i style="height:39px"></i><span>16日</span></li><li><b>64</b><i style="height:41px"></i><span>17日</span></li><li><b>64</b><i style="height:41px"></i><span>18日</span></li></ol></div></details><details class="topic"><summary><span class="rank">6</span>
-    <span class="title">低空经济<small class="day flat">名次不变</small><small class="week flat">名次不变</small></span><svg viewBox="0 0 80 36" class="spark" aria-hidden="true"><polygon fill="currentColor" opacity=".09" points="3,35 3,6.56 15,10.4 27,4.0 39,12.53 51,8.69 63,11.68 75,15.09 75,35"/><polyline fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" points="3,6.56 15,10.4 27,4.0 39,12.53 51,8.69 63,11.68 75,15.09"/><circle fill="currentColor" cx="75" cy="15.09" r="3"/></svg>
-    <span class="value">42<small class="day down">−16%</small><small class="week up">+5%</small></span><i class="chev"></i></summary>
-    <div class="panel"><b><span class="day">06/17 第 6 → 6 名 · 少 8 条讨论</span><span class="week">06/11 第 6 → 6 名 · 多 2 条讨论</span></b><ol aria-label="六月各日讨论量（条）"><li><b>62</b><i style="height:39px"></i><span>12日</span></li><li><b>53</b><i style="height:34px"></i><span>13日</span></li><li><b>68</b><i style="height:43px"></i><span>14日</span></li><li><b>48</b><i style="height:30px"></i><span>15日</span></li><li><b>57</b><i style="height:36px"></i><span>16日</span></li><li><b>50</b><i style="height:32px"></i><span>17日</span></li><li><b>42</b><i style="height:27px"></i><span>18日</span></li></ol></div></details>
-<div class="low"><span class="day">对比 06/17 同时段</span><span class="week">对比 06/11 同时段</span><span>点开查看每日条数</span></div>
+<div class="bar"><h2>阅读关注度</h2><div class="choices"><label for="d">较昨日</label><label for="w">较上周</label></div></div>
+<section class="board reading" aria-label="英文维基百科阅读量">
+<div class="key"><span>排名 / 词条</span><span>7 日趋势</span><span>阅读次数</span></div>
+<details class="topic"><summary><span class="rank">1</span><span class="title">英伟达<small class="day flat">名次不变</small><small class="week flat">名次不变</small></span><svg viewBox="0 0 80 36" class="spark" aria-hidden="true"><polygon fill="currentColor" opacity=".09" points="3,35 3,4.0 15,14.64 27,13.07 39,15.32 51,19.49 63,16.12 75,20.5 75,35"/><polyline fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" points="3,4.0 15,14.64 27,13.07 39,15.32 51,19.49 63,16.12 75,20.5"/><circle fill="currentColor" cx="75" cy="20.5" r="3"/></svg>
+        <span class="value">8,574<small class="day down">−25.9%</small><small class="week down">−77.5%</small></span><i class="chev"></i></summary><div class="panel"><b><span class="day">12/10　11,576 次 · 本期少 3,002 次</span><span class="week">12/04　38,123 次 · 本期少 29,549 次</span></b><ol aria-label="七天阅读次数"><li><b>19884</b><i style="height:42px"></i><span>05日</span></li><li><b>12591</b><i style="height:27px"></i><span>06日</span></li><li><b>13666</b><i style="height:29px"></i><span>07日</span></li><li><b>12124</b><i style="height:26px"></i><span>08日</span></li><li><b>9264</b><i style="height:20px"></i><span>09日</span></li><li><b>11576</b><i style="height:24px"></i><span>10日</span></li><li><b>8574</b><i style="height:18px"></i><span>11日</span></li></ol></div></details><details class="topic"><summary><span class="rank">2</span><span class="title">比特币<small class="day flat">名次不变</small><small class="week flat">名次不变</small></span><svg viewBox="0 0 80 36" class="spark" aria-hidden="true"><polygon fill="currentColor" opacity=".09" points="3,35 3,4.0 15,11.41 27,12.42 39,15.92 51,15.47 63,16.71 75,18.6 75,35"/><polyline fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" points="3,4.0 15,11.41 27,12.42 39,15.92 51,15.47 63,16.71 75,18.6"/><circle fill="currentColor" cx="75" cy="18.6" r="3"/></svg>
+        <span class="value">3,797<small class="day down">−11.6%</small><small class="week down">−36.8%</small></span><i class="chev"></i></summary><div class="panel"><b><span class="day">12/10　4,295 次 · 本期少 498 次</span><span class="week">12/04　6,006 次 · 本期少 2,209 次</span></b><ol aria-label="七天阅读次数"><li><b>7648</b><i style="height:42px"></i><span>05日</span></li><li><b>5695</b><i style="height:31px"></i><span>06日</span></li><li><b>5428</b><i style="height:30px"></i><span>07日</span></li><li><b>4504</b><i style="height:25px"></i><span>08日</span></li><li><b>4624</b><i style="height:25px"></i><span>09日</span></li><li><b>4295</b><i style="height:24px"></i><span>10日</span></li><li><b>3797</b><i style="height:21px"></i><span>11日</span></li></ol></div></details><details class="topic"><summary><span class="rank">3</span><span class="title">纳斯达克100<small class="day flat">名次不变</small><small class="week flat">名次不变</small></span><svg viewBox="0 0 80 36" class="spark" aria-hidden="true"><polygon fill="currentColor" opacity=".09" points="3,35 3,17.08 15,16.38 27,4.0 39,4.82 51,8.83 63,6.99 75,9.38 75,35"/><polyline fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" points="3,17.08 15,16.38 27,4.0 39,4.82 51,8.83 63,6.99 75,9.38"/><circle fill="currentColor" cx="75" cy="9.38" r="3"/></svg>
+        <span class="value">1,154<small class="day down">−9.2%</small><small class="week down">−23.5%</small></span><i class="chev"></i></summary><div class="panel"><b><span class="day">12/10　1,271 次 · 本期少 117 次</span><span class="week">12/04　1,508 次 · 本期少 354 次</span></b><ol aria-label="七天阅读次数"><li><b>778</b><i style="height:23px"></i><span>05日</span></li><li><b>812</b><i style="height:24px"></i><span>06日</span></li><li><b>1417</b><i style="height:42px"></i><span>07日</span></li><li><b>1377</b><i style="height:41px"></i><span>08日</span></li><li><b>1181</b><i style="height:35px"></i><span>09日</span></li><li><b>1271</b><i style="height:38px"></i><span>10日</span></li><li><b>1154</b><i style="height:34px"></i><span>11日</span></li></ol></div></details><details class="topic"><summary><span class="rank">4</span><span class="title">美光<small class="day flat">名次不变</small><small class="week flat">名次不变</small></span><svg viewBox="0 0 80 36" class="spark" aria-hidden="true"><polygon fill="currentColor" opacity=".09" points="3,35 3,6.48 15,11.1 27,4.64 39,4.86 51,4.0 63,4.39 75,9.32 75,35"/><polyline fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" points="3,6.48 15,11.1 27,4.64 39,4.86 51,4.0 63,4.39 75,9.32"/><circle fill="currentColor" cx="75" cy="9.32" r="3"/></svg>
+        <span class="value">850<small class="day down">−17.2%</small><small class="week down">−28.8%</small></span><i class="chev"></i></summary><div class="panel"><b><span class="day">12/10　1,027 次 · 本期少 177 次</span><span class="week">12/04　1,193 次 · 本期少 343 次</span></b><ol aria-label="七天阅读次数"><li><b>952</b><i style="height:38px"></i><span>05日</span></li><li><b>786</b><i style="height:32px"></i><span>06日</span></li><li><b>1018</b><i style="height:41px"></i><span>07日</span></li><li><b>1010</b><i style="height:41px"></i><span>08日</span></li><li><b>1041</b><i style="height:42px"></i><span>09日</span></li><li><b>1027</b><i style="height:41px"></i><span>10日</span></li><li><b>850</b><i style="height:34px"></i><span>11日</span></li></ol></div></details><details class="topic"><summary><span class="rank">5</span><span class="title">SK 海力士<small class="day up">↑ 1 位</small><small class="week up">↑ 1 位</small></span><svg viewBox="0 0 80 36" class="spark" aria-hidden="true"><polygon fill="currentColor" opacity=".09" points="3,35 3,5.62 15,8.61 27,4.0 39,9.76 51,11.46 63,10.48 75,9.03 75,35"/><polyline fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" points="3,5.62 15,8.61 27,4.0 39,9.76 51,11.46 63,10.48 75,9.03"/><circle fill="currentColor" cx="75" cy="9.03" r="3"/></svg>
+        <span class="value">562<small class="day up">+6.4%</small><small class="week down">−21.9%</small></span><i class="chev"></i></summary><div class="panel"><b><span class="day">12/10　528 次 · 本期多 34 次</span><span class="week">12/04　720 次 · 本期少 158 次</span></b><ol aria-label="七天阅读次数"><li><b>642</b><i style="height:40px"></i><span>05日</span></li><li><b>572</b><i style="height:35px"></i><span>06日</span></li><li><b>680</b><i style="height:42px"></i><span>07日</span></li><li><b>545</b><i style="height:34px"></i><span>08日</span></li><li><b>505</b><i style="height:31px"></i><span>09日</span></li><li><b>528</b><i style="height:33px"></i><span>10日</span></li><li><b>562</b><i style="height:35px"></i><span>11日</span></li></ol></div></details><details class="topic"><summary><span class="rank">6</span><span class="title">以太坊<small class="day down">↓ 1 位</small><small class="week down">↓ 1 位</small></span><svg viewBox="0 0 80 36" class="spark" aria-hidden="true"><polygon fill="currentColor" opacity=".09" points="3,35 3,12.64 15,16.05 27,4.0 39,14.95 51,17.62 63,20.52 75,20.43 75,35"/><polyline fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" points="3,12.64 15,16.05 27,4.0 39,14.95 51,17.62 63,20.52 75,20.43"/><circle fill="currentColor" cx="75" cy="20.43" r="3"/></svg>
+        <span class="value">560<small class="day up">+0.7%</small><small class="week down">−47.0%</small></span><i class="chev"></i></summary><div class="panel"><b><span class="day">12/10　556 次 · 本期多 4 次</span><span class="week">12/04　1,057 次 · 本期少 497 次</span></b><ol aria-label="七天阅读次数"><li><b>907</b><i style="height:29px"></i><span>05日</span></li><li><b>755</b><i style="height:25px"></i><span>06日</span></li><li><b>1292</b><i style="height:42px"></i><span>07日</span></li><li><b>804</b><i style="height:26px"></i><span>08日</span></li><li><b>685</b><i style="height:22px"></i><span>09日</span></li><li><b>556</b><i style="height:18px"></i><span>10日</span></li><li><b>560</b><i style="height:18px"></i><span>11日</span></li></ol></div></details>
+<div class="low"><span class="day">对比 12/10 · UTC</span><span class="week">对比 12/04 · UTC</span><span>点开查看每日读数</span></div>
 </section>
-<section class="loose"><b>未计入比较 <em> · 2</em></b><p>商业航天<span>本期缺采</span></p><p>智能驾驶<span>仅有旧样本</span></p>
-<details><summary>统计口径<i class="chev"></i></summary>
-<p>所有话题数据均为虚构，仅演示页面功能。讨论量的单位为条，名次旁的箭头表示排名变化。各期均统计截至北京时间 08:30 的过去 24 小时。</p>
-<p>榜单只比较本期、昨日和上周同日都有有效样本的 6 个话题。切换对照日只改变排名差和讨论量变化，顶部摘要同步切换。</p>
-<p>折线显示 6 月 12 日至 18 日的讨论量，各行独立缩放，缺采处断开。升降只表示讨论量变化。</p></details></section>
-<footer>全部数据为虚构示例 · 非实时更新</footer>
+<section class="board btc">
+<div class="section-head"><h2>BTC 恐惧与贪婪</h2><small>12/12 08:00 北京</small></div><div class="fng-line"><b class="score">7</b><strong>极度恐惧</strong>
+        <span class="ref"><span class="day">较 12/11 +2 点</span><span class="week">较 12/05 -2 点</span></span></div>
+        <div class="meter"><i style="left:7%"></i></div><div class="meterlabel"><span>0　极度恐惧</span><span>100　极度贪婪</span></div><div class="credits"><a href="https://alternative.me/crypto/fear-and-greed-index/">来源 · Alternative.me</a><span>仅限比特币</span></div>
+</section>
+<section class="board news">
+<div class="section-head"><h2>新闻标题抽样</h2><small>12/11 · UTC</small></div><p class="hint">每天固定抽取 4 批，本期共 4,664 条标题。<br>下列数字只反映样本中的英文关键词命中。</p><div class="newstop"><b>英伟达</b><strong>21 条 · 0.45%</strong><div class="sub"><span class="day">12/10　100 条 · 2.02%（共 4,962 条）</span><span class="week">12/04　62 条 · 1.30%（共 4,777 条）</span></div></div><div class="newstop"><b>比特币</b><strong>5 条 · 0.11%</strong><div class="sub"><span class="day">12/10　6 条 · 0.12%（共 4,962 条）</span><span class="week">12/04　10 条 · 0.21%（共 4,777 条）</span></div></div><details class="numbers"><summary>其余 4 个关键词与采样明细<i class="chev"></i></summary><div class="flex"><span>Nasdaq 100</span><b>0 条 · 0.00%</b></div><div class="flex"><span>Micron Technology</span><b>0 条 · 0.00%</b></div><div class="flex"><span>SK Hynix</span><b>0 条 · 0.00%</b></div><div class="flex"><span>Ethereum</span><b>0 条 · 0.00%</b></div><p>0 条仅表示该批样本未命中。下表为各日样本量和命中条数。</p><table><tr><th>日期</th><th>样本</th><th>Nvidia</th><th>Bitcoin</th></tr><tr><td>12/11</td><td>4664</td><td>21</td><td>5</td></tr><tr><td>12/10</td><td>4962</td><td>100</td><td>6</td></tr><tr><td>12/09</td><td>4792</td><td>25</td><td>0</td></tr><tr><td>12/08</td><td>4682</td><td>36</td><td>6</td></tr><tr><td>12/07</td><td>3952</td><td>20</td><td>9</td></tr><tr><td>12/06</td><td>1939</td><td>7</td><td>3</td></tr><tr><td>12/05</td><td>2524</td><td>39</td><td>7</td></tr><tr><td>12/04</td><td>4777</td><td>62</td><td>10</td></tr></table></details><div class="credits"><a href="https://www.gdeltproject.org/">来源 · The GDELT Project</a><span>非全天报道量</span></div>
+</section>
+</div><section class="loose">
+<details><summary>指标来源与计算方式<i class="chev"></i></summary>
+<p>阅读量来自 <a href="https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/documentation/access-policy.html">Wikimedia Analytics API · CC0</a>。仅统计指定英文词条的 user 类页面浏览次数，不等于独立读者数、帖子数或投资者情绪。以 UTC 自然日统计，北京时间 08:00 至次日 08:00。</p>
+<p>榜单按本期次数排列。箭头表示名次变化，百分比表示阅读次数变化。日报中的上周指 7 个自然日前同一天。任一词条缺失时暂停对应名次比较。每行趋势图独立缩放，空缺日不连线。</p>
+<p>近 7 天对比此前连续 7 天，周一周报对比最近两个完整的周一至周日。按 UTC 日期对齐阅读总量、指数日均值和标题命中占比。摘要只描述观测变化，不判断因果。</p>
+<p>BTC 恐惧与贪婪指数按来源时间单列，0 为极度恐惧端，100 为极度贪婪端。变化按指数点数计算，仅适用于比特币。</p>
+<p>新闻按 UTC 每天 02、08、14、20 时的四个 GDELT GKG 文件抽样。仅统计网络新闻记录中带标题的样本，每批按网址去重，跨批可能重复。统计标题中指定的英文词或短语，遗漏简称及其他语言的报道。如批次不齐，保留上次完整快照。</p>
+<p>以上数据为回查时点可见的静态快照，不表示在当日早报截稿时已经可见。不合成多空判断。</p></details></section>
+<footer>2026/12/12 21:29 北京时间生成 · 以标注日期为准</footer>
 </main></body></html>
